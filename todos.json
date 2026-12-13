@@ -4,15 +4,30 @@
       "id": "2",
       "title": "Hello Again World",
       "deadline": "2000-01-01",
-      "completed": false,
-      "archived": false
+      "completed": true,
+      "archived": true
     },
     {
       "title": "Some Task",
       "deadline": "2026-12-13",
       "id": "fLp0C82TmgE",
-      "completed": false,
+      "completed": true,
       "archived": false
+    },
+    {
+      "title": "Nowe zadanie",
+      "deadline": "2026-12-18",
+      "id": "YLWVKMGKiJI"
+    },
+    {
+      "title": "Nowe zadanko",
+      "deadline": "2026-12-16",
+      "id": "d7Bmzxf8EOQ"
+    },
+    {
+      "title": "Kolejne zadanie",
+      "deadline": "2026-12-16T23:00:00.000Z",
+      "id": "C065IrSOWJs"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -1,12 +1,30 @@
+import {DatePipe} from '@angular/common';
 import {Component, OnInit} from '@angular/core';
 import {FormsModule} from '@angular/forms';
+import {MatButtonModule} from '@angular/material/button';
+import {MatCardModule} from '@angular/material/card';
+import {MatCheckboxModule} from '@angular/material/checkbox';
+import {provideNativeDateAdapter} from '@angular/material/core';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatInputModule} from '@angular/material/input';
 import {forkJoin} from 'rxjs';
 import { Task } from '../task';
 import { Tasks as TasksService } from '../tasks';
 
 @Component({
   selector: 'app-tasks',
-  imports: [FormsModule],
+  imports: [
+    DatePipe,
+    FormsModule,
+    MatButtonModule,
+    MatCardModule,
+    MatCheckboxModule,
+    MatDatepickerModule,
+    MatFormFieldModule,
+    MatInputModule,
+  ],
+  providers: [provideNativeDateAdapter()],
   templateUrl: './tasks.html',
   styleUrl: './tasks.css',
 })
@@ -27,6 +45,10 @@ export class Tasks implements OnInit {
     this.tasksService.index().subscribe((tasks) => {
       this.tasks = tasks.filter(task => !task.archived);
   });
+  }
+
+  canAddTask(): boolean {
+    return !!this.newTask.title?.trim();
   }
 
   addTask(): void {
@@ -56,9 +78,14 @@ export class Tasks implements OnInit {
     });
   }
 
+  canArchiveCompleted(): boolean {
+    return !this.archiving && this.updatingTasks.size === 0 && this.tasks.some(task => task.completed && !task.archived);
+  }
+
   archiveCompleted(): void {
+    if (!this.canArchiveCompleted()) return;
+
     const completed = this.tasks.filter(task => task.completed && !task.archived);
-    if (!completed.length || this.archiving || this.updatingTasks.size) return;
 
     this.archiveError = false;
     this.archiving = true;

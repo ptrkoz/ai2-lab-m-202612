@@ -1,15 +1,22 @@
-header {
-  background-color: blue;
-  color: white;
+mat-toolbar h1 {
+  margin: 0;
+  font: inherit;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
 }
 
 .navLinks {
-  color: white;
-  margin: 10px;
   text-decoration: none;
 }
 
 footer {
-  background-color: green;
-  color: white;
+  width: 100%;
+  text-align: center;
 }

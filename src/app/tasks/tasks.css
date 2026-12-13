@@ -8,6 +8,7 @@
 .tasks {
   display: grid;
   gap: 12px;
+  margin-top: 16px;
 }
 
 .new-task {
@@ -16,51 +17,15 @@
   margin-bottom: 24px;
 }
 
-.new-task input,
 .new-task button {
-  padding: 10px;
-  border: 1px solid #e1e4ed;
-  border-radius: 8px;
+  justify-self: start;
 }
 
-.new-task button {
-  background: blue;
-  color: white;
-  cursor: pointer;
+mat-card.completed {
+  opacity: 0.6;
 }
 
-.task {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 16px;
-  background: #f7f8fc;
-  border: 1px solid #e1e4ed;
-  border-radius: 8px;
-}
-
-.title {
-  flex: 1;
-  font-weight: 600;
-}
-
-.task.completed {
-  background: #e9f4e9;
-  color: #777;
-}
-
-.task.completed .title {
+mat-card.completed mat-card-title,
+mat-card.completed mat-card-subtitle {
   text-decoration: line-through;
-}
-
-.deadline {
-  color: #777;
-  font-size: 0.9rem;
-}
-
-.actions input {
-  width: 18px;
-  height: 18px;
-  cursor: pointer;
-  accent-color: blue;
 }
